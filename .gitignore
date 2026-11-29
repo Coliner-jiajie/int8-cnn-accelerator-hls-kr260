@@ -1,0 +1,10 @@
+# Generated test data (~60 MB): recreate with `python model/export.py`
+hls/data/*.bin
+
+# Python
+__pycache__/
+*.pyc
+
+# Vitis build outputs (normally outside the repo)
+*.log
+.Xil/

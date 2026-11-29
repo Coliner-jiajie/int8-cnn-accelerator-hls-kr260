@@ -1,0 +1,5 @@
+stage,PO,role,MACs,cycles_measured,cycles_predicted,cycles_err_pct,DSP_measured,DSP_predicted,DSP_err_pct,LUT_measured,LUT_predicted,LUT_err_pct,FF_measured,FF_predicted,FF_err_pct
+s2_opt,1/1/1,calibration,459,33353,33353,0.0,270,270,-0.0,30942,30942,0.0,19971,19971,0.0
+s2b_par,4/2/1,held-out,684,14297,14297,0.0,400,398,-0.57,38955,38393,-1.44,23867,23298,-2.38
+s2c_par,8/4/2,calibration,1368,7793,7793,0.0,786,786,0.0,61043,61043,0.0,33412,33412,0.0
+s2d_dse,16/4/2,held-out,1584,6635,6637,0.03,834,909,8.95,65137,68196,4.7,36455,36606,0.41
