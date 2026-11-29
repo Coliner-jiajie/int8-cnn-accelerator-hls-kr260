@@ -1,6 +1,6 @@
-"""Ablation figures for the report / slides, from results/results.csv.
+"""Ablation figures from results/results.csv.
 
-Writes results/ablation_latency.png and results/ablation_resources.png.
+Writes results/ablation_latency.png, ablation_throughput.png and ablation_resources.png.
 Usage: python results/plot_results.py
 """
 
@@ -114,6 +114,5 @@ def resources(rows):
 if __name__ == "__main__":
     rows = load()
     latency(rows)
-    latency(rows, "slide_latency.png", figsize=(10, 6))  # 5:3 frame on the slides
     throughput(rows)
     resources(rows)

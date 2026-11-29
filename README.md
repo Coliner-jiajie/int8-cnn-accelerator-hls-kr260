@@ -7,7 +7,7 @@ for the Kria KR260 (part `xck26-sfvc784-2LV-c`, 200 MHz), optimized in measured 
 C simulation (10,000 test images), C synthesis and C/RTL co-simulation.
 
 **Headline:** the final design (S4) runs one image in 15.8 µs at 200 MHz, 5,131× faster than the naive FP32 baseline,
-at 79.9% INT8 accuracy, bit-exact against the C++ golden model. Full write-up: [`report/report.pdf`](report/report.pdf).
+at 79.9% INT8 accuracy, bit-exact against the C++ golden model.
 
 ## Results (C/RTL co-simulation, 200 MHz)
 
@@ -41,9 +41,7 @@ hls/
   scripts/collect_results.py   gathers reports into results/results.csv
   run.ps1        Windows wrapper (mirrors sources to a path without spaces)
 analysis/s5_model.py   latency/resource model, design space exploration
-results/       results.csv, model outputs, plots (plot_results.py)
-report/        final report (report.pdf, LaTeX source and figures)
-```
+results/       results.csv, model outputs, plots (plot_results.py)```
 
 ## Reproduce
 
