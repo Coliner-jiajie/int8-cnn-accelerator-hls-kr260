@@ -1,0 +1,2 @@
+# Report the HLS headers as C++ in the GitHub language bar
+*.h linguist-language=C++
