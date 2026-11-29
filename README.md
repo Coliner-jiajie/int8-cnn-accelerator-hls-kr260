@@ -1,6 +1,6 @@
 # INT8 CNN Inference Accelerator on Kria KR260 (Vitis HLS)
 
-EECS 298 Deep Learning Accelerator Design, UC Irvine, Fall 2026 — Jiajie Su, Boqiu Cheng, Zheng Yao.
+EECS 298 Deep Learning Accelerator Design, UC Irvine, Fall 2026 — Jiajie Su.
 
 A CIFAR-10 CNN (3× conv 3×3 + ReLU + 2×2 max pool, then FC 512→10) implemented in C++ with AMD Vitis HLS 2025.2
 for the Kria KR260 (part `xck26-sfvc784-2LV-c`, 200 MHz), optimized in measured stages. All results come from
