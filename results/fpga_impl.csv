@@ -1,0 +1,2 @@
+stage,lut,lut_pct,ff,dsp,dsp_pct,bram_tiles,wns_ns,failing_endpoints,power_total_w,power_dynamic_w,power_static_w
+s4_flow,105729.0,90.27,55332.0,210.0,16.83,5.0,-0.082,34,2.983,2.681,0.302

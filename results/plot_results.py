@@ -1,6 +1,7 @@
 """Ablation figures from results/results.csv.
 
-Writes results/ablation_latency.png, ablation_throughput.png and ablation_resources.png.
+Writes results/ablation_latency.png, ablation_throughput.png, ablation_resources.png and gpu_comparison.png
+(the last needs gpu_baseline.csv and fpga_impl.csv).
 Usage: python results/plot_results.py
 """
 
@@ -111,8 +112,64 @@ def resources(rows):
     print(f"wrote {HERE / 'ablation_resources.png'}")
 
 
+ORANGE, GREY = "#e8833a", "#898781"
+
+
+def gpu_comparison(rows):
+    """FPGA vs GPU/CPU: single-image latency, peak throughput, energy per image (three panels)."""
+    gb, impl = HERE / "gpu_baseline.csv", HERE / "fpga_impl.csv"
+    if not (gb.exists() and impl.exists()):
+        print("skip gpu_comparison: gpu_baseline.csv or fpga_impl.csv missing")
+        return
+    g = list(csv.DictReader(open(gb)))
+    pw = {r["stage"]: float(r["power_total_w"]) for r in csv.DictReader(open(impl))}
+    by = {r["stage"]: r for r in rows}
+
+    def gpu(dtype, mode, device="gpu"):
+        return [r for r in g if r["device"] == device and r["dtype"] == dtype and r["mode"] == mode]
+
+    lat, thr, eng = [], [], []
+    for st, lab in (("s4_flow", "FPGA S4 (dataflow)"), ("s2d_dse", "FPGA S2d (no dataflow)")):
+        if st in by and st in pw:
+            us = float(by[st]["latency_us"])
+            ips = float(by[st]["fps_target_clock"])
+            lat.append((lab, us, BLUE))
+            thr.append((lab, ips, BLUE))
+            eng.append((lab, pw[st] / ips * 1e6, BLUE))
+    for dt in ("FP32", "FP16"):
+        lat.append((f"GPU {dt}, CUDA graph", float(gpu(dt, "latency_cudagraph")[0]["value"]), ORANGE))
+        lat.append((f"GPU {dt}, eager", float(gpu(dt, "latency_eager")[0]["value"]), ORANGE))
+        best = max(gpu(dt, "throughput"), key=lambda r: float(r["value"]))
+        thr.append((f"GPU {dt}, batch {best['batch']}", float(best["value"]), ORANGE))
+        low = min(gpu(dt, "throughput"), key=lambda r: float(r["energy_uj_per_img"]))
+        eng.append((f"GPU {dt}, batch {low['batch']}", float(low["energy_uj_per_img"]), ORANGE))
+    c = gpu("FP32", "latency_eager", "cpu")[0]
+    lat.append(("CPU FP32, batch 1", float(c["value"]), GREY))
+    thr.append(("CPU FP32, batch 256", float(gpu("FP32", "throughput", "cpu")[0]["value"]), GREY))
+
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.4))
+    specs = [
+        (lat, "Single-image latency (µs, lower is better)", "{:.1f} µs", True),
+        (thr, "Peak throughput (K images/s)", "{:.0f}K", False),
+        (eng, "Energy per image (µJ, lower is better)", "{:.0f} µJ", False),
+    ]
+    for ax, (data, title, fmt, _) in zip(axes, specs):
+        data = data[::-1]
+        vals = [v / 1000 if "K images" in title else v for _, v, _ in data]
+        ax.barh([n for n, _, _ in data], vals, color=[col for _, _, col in data], height=0.6)
+        for y, v in enumerate(vals):
+            ax.text(v * 1.02 + max(vals) * 0.01, y, fmt.format(v), va="center", fontsize=8, color=INK)
+        ax.set_xlim(0, max(vals) * 1.3)
+        ax.set_title(title, loc="left", color=INK, fontsize=10)
+        style(ax)
+    fig.tight_layout()
+    fig.savefig(HERE / "gpu_comparison.png", dpi=200)
+    print(f"wrote {HERE / 'gpu_comparison.png'}")
+
+
 if __name__ == "__main__":
     rows = load()
     latency(rows)
     throughput(rows)
     resources(rows)
+    gpu_comparison(rows)
