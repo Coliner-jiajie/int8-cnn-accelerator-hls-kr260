@@ -1,4 +1,4 @@
-"""Ablation figures from results/results.csv.
+﻿"""Ablation figures from results/results.csv.
 
 Writes results/ablation_latency.png, ablation_throughput.png, ablation_resources.png and gpu_comparison.png
 (the last needs gpu_baseline.csv and fpga_impl.csv).
@@ -59,8 +59,8 @@ def latency(rows, out="ablation_latency.png", figsize=None):
     ax.barh(names, us, color=BLUE, height=0.6)
     ax.set_xscale("log")
     for y, v in enumerate(us):
-        txt = f"{v / 1000:.1f} ms" if v >= 1000 else f"{v:.0f} µs"
-        ax.text(v * 1.15, y, f"{txt}   ({base / cyc[y]:,.0f}×)", va="center", color=INK, fontsize=9)
+        txt = f"{v / 1000:.1f} ms" if v >= 1000 else f"{v:.0f} Âµs"
+        ax.text(v * 1.15, y, f"{txt}   ({base / cyc[y]:,.0f}Ã—)", va="center", color=INK, fontsize=9)
     ax.set_xlim(left=10, right=max(us) * 30)
     ax.set_xlabel("Latency per image at 200 MHz (log scale)")
     measured = [bool(r.get("cosim_latency_avg")) for r in rows]
@@ -149,9 +149,9 @@ def gpu_comparison(rows):
 
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.4))
     specs = [
-        (lat, "Single-image latency (µs, lower is better)", "{:.1f} µs", True),
+        (lat, "Single-image latency (Âµs, lower is better)", "{:.1f} Âµs", True),
         (thr, "Peak throughput (K images/s)", "{:.0f}K", False),
-        (eng, "Energy per image (µJ, lower is better)", "{:.0f} µJ", False),
+        (eng, "Energy per image (ÂµJ, lower is better)", "{:.0f} ÂµJ", False),
     ]
     for ax, (data, title, fmt, _) in zip(axes, specs):
         data = data[::-1]

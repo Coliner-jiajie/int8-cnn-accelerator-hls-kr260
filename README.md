@@ -75,7 +75,8 @@ is whole-board, and the FPGA power is a core-only estimate. See the report, Sect
 **Post-implementation check.** Implementing S4 in Vivado (out of context, `hls/scripts/vivado_power.tcl`,
 [`results/fpga_impl.csv`](results/fpga_impl.csv)) gives 210 DSP, 105.7K LUT (90%), WNS âˆ’0.08 ns (about 197 MHz) and
 2.98 W vectorless core power, versus 913 DSP / 59K LUT from C synthesis: Vivado maps most INT8 multipliers to LUTs,
-so on this device LUTs, not DSPs, are the limit.
+so on this device LUTs, not DSPs, are the limit. The same flow for S4b (PO 8/4/2) meets 200 MHz (WNS +0.07 ns) with
+67 DSP, 109K LUT (93%), 2.80 W (~41 ÂµJ/image); S2d meets timing with 702 DSP, 69.6K LUT, 1.64 W (~55 ÂµJ/image).
 
 ### Design space exploration (S5)
 
